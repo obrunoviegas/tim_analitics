@@ -4,9 +4,9 @@ import VMSScreen from "@/components/VMSScreen";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SmartVision VMS — EMIVE-IA" },
+      { title: "SmartVision VMS — TIM" },
       { name: "description", content: "Sistema de monitoramento visual inteligente com analíticos em tempo real." },
-      { property: "og:title", content: "SmartVision VMS — EMIVE-IA" },
+      { property: "og:title", content: "SmartVision VMS — TIM" },
       { property: "og:description", content: "Monitoramento visual inteligente com visão computacional." },
     ],
   }),
