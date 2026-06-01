@@ -8,7 +8,7 @@ import {
 import {
   VIDEOS, SECTORS, buildVideoUrl, isCameraOffline, type Video
 } from '@/data';
-import emiveLogo from '@/assets/emive-logo.png';
+import timLogo from '@/assets/tim-logo.png';
 
 // ═══════════════════════════════════════════════════════════
 // CONSTANTS
@@ -34,7 +34,7 @@ function TopBar({ onExitVMS }: { onExitVMS?: () => void }) {
     >
       {/* Logo */}
       <div className="flex items-center px-3 py-1 mr-2">
-        <img src={emiveLogo} alt="EMIVE IA" className="h-7 w-auto" />
+        <img src={timLogo} alt="TIM" className="h-7 w-auto" />
       </div>
 
       {/* Center-left controls */}
@@ -76,7 +76,7 @@ function TopBar({ onExitVMS }: { onExitVMS?: () => void }) {
 
         <div className="flex items-center gap-1.5 px-2 h-7 rounded text-zinc-400">
           <User size={12} />
-          <span>analitico@emive.com.br</span>
+          <span>analitico@tim.com.br</span>
         </div>
 
       </div>
@@ -327,7 +327,7 @@ function VideoSlot({
   ).padStart(2, '0')}`;
 
   const cameraName = video
-    ? `EMIVE-IA — ${sectorMeta?.short} — ${video.title}`
+    ? `TIM — ${sectorMeta?.short} — ${video.title}`
     : `Slot ${index + 1}`;
 
   return (
