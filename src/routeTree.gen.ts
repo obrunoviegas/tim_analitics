@@ -9,38 +9,164 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TelaoRouteImport } from './routes/telao'
+import { Route as SalaDeGuerraRouteImport } from './routes/sala-de-guerra'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SalaDeGuerraIndexRouteImport } from './routes/sala-de-guerra.index'
+import { Route as SalaDeGuerraRelatorioRouteImport } from './routes/sala-de-guerra.relatorio'
+import { Route as SalaDeGuerraRadarRouteImport } from './routes/sala-de-guerra.radar'
+import { Route as SalaDeGuerraMencoesRouteImport } from './routes/sala-de-guerra.mencoes'
+import { Route as SalaDeGuerraFatosRouteImport } from './routes/sala-de-guerra.fatos'
+import { Route as SalaDeGuerraCasosRouteImport } from './routes/sala-de-guerra.casos'
+import { Route as SalaDeGuerraAutomacaoRouteImport } from './routes/sala-de-guerra.automacao'
 
+const TelaoRoute = TelaoRouteImport.update({
+  id: '/telao',
+  path: '/telao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SalaDeGuerraRoute = SalaDeGuerraRouteImport.update({
+  id: '/sala-de-guerra',
+  path: '/sala-de-guerra',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SalaDeGuerraIndexRoute = SalaDeGuerraIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraRelatorioRoute = SalaDeGuerraRelatorioRouteImport.update({
+  id: '/relatorio',
+  path: '/relatorio',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraRadarRoute = SalaDeGuerraRadarRouteImport.update({
+  id: '/radar',
+  path: '/radar',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraMencoesRoute = SalaDeGuerraMencoesRouteImport.update({
+  id: '/mencoes',
+  path: '/mencoes',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraFatosRoute = SalaDeGuerraFatosRouteImport.update({
+  id: '/fatos',
+  path: '/fatos',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraCasosRoute = SalaDeGuerraCasosRouteImport.update({
+  id: '/casos',
+  path: '/casos',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
+const SalaDeGuerraAutomacaoRoute = SalaDeGuerraAutomacaoRouteImport.update({
+  id: '/automacao',
+  path: '/automacao',
+  getParentRoute: () => SalaDeGuerraRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sala-de-guerra': typeof SalaDeGuerraRouteWithChildren
+  '/telao': typeof TelaoRoute
+  '/sala-de-guerra/automacao': typeof SalaDeGuerraAutomacaoRoute
+  '/sala-de-guerra/casos': typeof SalaDeGuerraCasosRoute
+  '/sala-de-guerra/fatos': typeof SalaDeGuerraFatosRoute
+  '/sala-de-guerra/mencoes': typeof SalaDeGuerraMencoesRoute
+  '/sala-de-guerra/radar': typeof SalaDeGuerraRadarRoute
+  '/sala-de-guerra/relatorio': typeof SalaDeGuerraRelatorioRoute
+  '/sala-de-guerra/': typeof SalaDeGuerraIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/telao': typeof TelaoRoute
+  '/sala-de-guerra/automacao': typeof SalaDeGuerraAutomacaoRoute
+  '/sala-de-guerra/casos': typeof SalaDeGuerraCasosRoute
+  '/sala-de-guerra/fatos': typeof SalaDeGuerraFatosRoute
+  '/sala-de-guerra/mencoes': typeof SalaDeGuerraMencoesRoute
+  '/sala-de-guerra/radar': typeof SalaDeGuerraRadarRoute
+  '/sala-de-guerra/relatorio': typeof SalaDeGuerraRelatorioRoute
+  '/sala-de-guerra': typeof SalaDeGuerraIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sala-de-guerra': typeof SalaDeGuerraRouteWithChildren
+  '/telao': typeof TelaoRoute
+  '/sala-de-guerra/automacao': typeof SalaDeGuerraAutomacaoRoute
+  '/sala-de-guerra/casos': typeof SalaDeGuerraCasosRoute
+  '/sala-de-guerra/fatos': typeof SalaDeGuerraFatosRoute
+  '/sala-de-guerra/mencoes': typeof SalaDeGuerraMencoesRoute
+  '/sala-de-guerra/radar': typeof SalaDeGuerraRadarRoute
+  '/sala-de-guerra/relatorio': typeof SalaDeGuerraRelatorioRoute
+  '/sala-de-guerra/': typeof SalaDeGuerraIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/sala-de-guerra'
+    | '/telao'
+    | '/sala-de-guerra/automacao'
+    | '/sala-de-guerra/casos'
+    | '/sala-de-guerra/fatos'
+    | '/sala-de-guerra/mencoes'
+    | '/sala-de-guerra/radar'
+    | '/sala-de-guerra/relatorio'
+    | '/sala-de-guerra/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/telao'
+    | '/sala-de-guerra/automacao'
+    | '/sala-de-guerra/casos'
+    | '/sala-de-guerra/fatos'
+    | '/sala-de-guerra/mencoes'
+    | '/sala-de-guerra/radar'
+    | '/sala-de-guerra/relatorio'
+    | '/sala-de-guerra'
+  id:
+    | '__root__'
+    | '/'
+    | '/sala-de-guerra'
+    | '/telao'
+    | '/sala-de-guerra/automacao'
+    | '/sala-de-guerra/casos'
+    | '/sala-de-guerra/fatos'
+    | '/sala-de-guerra/mencoes'
+    | '/sala-de-guerra/radar'
+    | '/sala-de-guerra/relatorio'
+    | '/sala-de-guerra/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SalaDeGuerraRoute: typeof SalaDeGuerraRouteWithChildren
+  TelaoRoute: typeof TelaoRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/telao': {
+      id: '/telao'
+      path: '/telao'
+      fullPath: '/telao'
+      preLoaderRoute: typeof TelaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sala-de-guerra': {
+      id: '/sala-de-guerra'
+      path: '/sala-de-guerra'
+      fullPath: '/sala-de-guerra'
+      preLoaderRoute: typeof SalaDeGuerraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +174,86 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sala-de-guerra/': {
+      id: '/sala-de-guerra/'
+      path: '/'
+      fullPath: '/sala-de-guerra/'
+      preLoaderRoute: typeof SalaDeGuerraIndexRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/relatorio': {
+      id: '/sala-de-guerra/relatorio'
+      path: '/relatorio'
+      fullPath: '/sala-de-guerra/relatorio'
+      preLoaderRoute: typeof SalaDeGuerraRelatorioRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/radar': {
+      id: '/sala-de-guerra/radar'
+      path: '/radar'
+      fullPath: '/sala-de-guerra/radar'
+      preLoaderRoute: typeof SalaDeGuerraRadarRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/mencoes': {
+      id: '/sala-de-guerra/mencoes'
+      path: '/mencoes'
+      fullPath: '/sala-de-guerra/mencoes'
+      preLoaderRoute: typeof SalaDeGuerraMencoesRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/fatos': {
+      id: '/sala-de-guerra/fatos'
+      path: '/fatos'
+      fullPath: '/sala-de-guerra/fatos'
+      preLoaderRoute: typeof SalaDeGuerraFatosRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/casos': {
+      id: '/sala-de-guerra/casos'
+      path: '/casos'
+      fullPath: '/sala-de-guerra/casos'
+      preLoaderRoute: typeof SalaDeGuerraCasosRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
+    '/sala-de-guerra/automacao': {
+      id: '/sala-de-guerra/automacao'
+      path: '/automacao'
+      fullPath: '/sala-de-guerra/automacao'
+      preLoaderRoute: typeof SalaDeGuerraAutomacaoRouteImport
+      parentRoute: typeof SalaDeGuerraRoute
+    }
   }
 }
 
+interface SalaDeGuerraRouteChildren {
+  SalaDeGuerraAutomacaoRoute: typeof SalaDeGuerraAutomacaoRoute
+  SalaDeGuerraCasosRoute: typeof SalaDeGuerraCasosRoute
+  SalaDeGuerraFatosRoute: typeof SalaDeGuerraFatosRoute
+  SalaDeGuerraMencoesRoute: typeof SalaDeGuerraMencoesRoute
+  SalaDeGuerraRadarRoute: typeof SalaDeGuerraRadarRoute
+  SalaDeGuerraRelatorioRoute: typeof SalaDeGuerraRelatorioRoute
+  SalaDeGuerraIndexRoute: typeof SalaDeGuerraIndexRoute
+}
+
+const SalaDeGuerraRouteChildren: SalaDeGuerraRouteChildren = {
+  SalaDeGuerraAutomacaoRoute: SalaDeGuerraAutomacaoRoute,
+  SalaDeGuerraCasosRoute: SalaDeGuerraCasosRoute,
+  SalaDeGuerraFatosRoute: SalaDeGuerraFatosRoute,
+  SalaDeGuerraMencoesRoute: SalaDeGuerraMencoesRoute,
+  SalaDeGuerraRadarRoute: SalaDeGuerraRadarRoute,
+  SalaDeGuerraRelatorioRoute: SalaDeGuerraRelatorioRoute,
+  SalaDeGuerraIndexRoute: SalaDeGuerraIndexRoute,
+}
+
+const SalaDeGuerraRouteWithChildren = SalaDeGuerraRoute._addFileChildren(
+  SalaDeGuerraRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SalaDeGuerraRoute: SalaDeGuerraRouteWithChildren,
+  TelaoRoute: TelaoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
