@@ -19,8 +19,8 @@ function Frame({ n, title, children }: { n: number; title: string; children: Rea
   return (
     <section className="rounded-2xl border flex flex-col min-h-0 overflow-hidden" style={{ background: C.panel, borderColor: C.border }}>
       <header className="flex items-center gap-3 px-5 py-3 border-b" style={{ borderColor: C.border }}>
-        <span className="text-xs font-bold rounded px-1.5" style={{ background: C.accent, color: C.bg }}>T{n}</span>
-        <h2 className="text-lg font-semibold tracking-wide uppercase">{title}</h2>
+        <span className="text-xs font-bold rounded px-1.5" style={{ background: C.accent2, color: C.text }}>T{n}</span>
+        <h2 className="text-xl font-black" style={{ color: C.accent }}>{title}</h2>
       </header>
       <div className="flex-1 min-h-0 p-5 overflow-hidden">{children}</div>
     </section>
@@ -129,7 +129,7 @@ function Telao() {
           {social.map((m) => (
             <li key={m.id} className="rounded-xl p-3" style={{ background: C.panel2 }}>
               <div className="flex items-center gap-2 text-sm" style={{ color: C.muted }}>
-                <span className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: '#1e2b47', color: C.text }}>{(m.author ?? '?')[1]?.toUpperCase()}</span>
+                <span className="h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: C.track, color: C.text }}>{(m.author ?? '?')[1]?.toUpperCase()}</span>
                 <span style={{ color: C.text }}>{hide ? '@••••••' : m.author}</span> · {m.source.name} · {m.city} · há {fmtAgo(m.at, now)}
                 <span className="ml-auto"><SentPill s={m.sentiment} /></span>
               </div>
@@ -143,7 +143,7 @@ function Telao() {
   };
 
   return (
-    <div className="h-screen w-screen p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Inter, system-ui, sans-serif', cursor: tela ? 'none' : 'auto' }}>
+    <div className="h-screen w-screen p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Lato, system-ui, sans-serif', cursor: tela ? 'none' : 'auto' }}>
       <div className="flex items-center text-sm" style={{ color: C.muted }}>
         <span className="font-bold tracking-[0.2em] uppercase" style={{ color: C.accent }}>{PRODUCT_NAME}</span>
         <span className="ml-3">Simulação · dados fictícios</span>

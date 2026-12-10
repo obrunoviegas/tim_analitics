@@ -31,13 +31,16 @@ const ACCOUNTS = [
 function CardPreview({ p }: { p: Piece }) {
   if (!p.card) return null;
   return (
-    <div className="rounded-md p-3 mb-2 aspect-[4/3] flex flex-col justify-between" style={{ background: 'linear-gradient(135deg,#13254d,#0a1020)', border: `1px solid ${C.border}` }}>
-      <div className="text-[9px] tracking-[0.2em] font-bold" style={{ color: C.accent }}>{p.card.kicker}</div>
+    <div className="rounded-lg p-3 mb-2 aspect-[4/3] flex flex-col justify-between text-white" style={{ background: 'linear-gradient(140deg,#6a3399,#45206b)' }}>
+      <div className="text-[9px] tracking-[0.18em] font-black" style={{ color: C.accent2 }}>{p.card.kicker}</div>
       <div>
-        <div className="text-[13px] font-bold leading-tight">{p.card.headline}</div>
-        <div className="text-[11px] mt-1 leading-snug" style={{ color: '#cbd5e1' }}>{p.card.value}</div>
+        <div className="text-[14px] font-black leading-tight">{p.card.headline}</div>
+        <div className="text-[11px] mt-1 leading-snug" style={{ color: '#eadff6' }}>{p.card.value}</div>
       </div>
-      <div className="flex justify-between text-[9px]" style={{ color: C.muted }}><span>{p.card.city}</span><span>Fonte no rodapé</span></div>
+      <div className="flex justify-between items-center text-[9px]" style={{ color: '#d8c9ec' }}>
+        <span>{p.card.city}</span>
+        <span className="h-1.5 w-8 rounded-full" style={{ background: C.accent2 }} />
+      </div>
     </div>
   );
 }
@@ -48,7 +51,7 @@ function Automacao() {
   return (
     <div className="space-y-4">
       {s.paused && (
-        <div className="rounded-lg px-4 py-3 text-sm font-semibold border" style={{ background: '#f5b40018', borderColor: C.accent, color: C.accent }}>
+        <div className="rounded-lg px-4 py-3 text-sm font-semibold border" style={{ background: C.soft, borderColor: C.accent, color: C.accent }}>
           Pausa geral ativa: nenhuma peça será postada e as respostas automáticas estão suspensas até você retomar.
         </div>
       )}
@@ -104,7 +107,7 @@ function Automacao() {
                       </span>
                     </div>
                     <CardPreview p={p} />
-                    <p className="line-clamp-4 whitespace-pre-line" style={{ color: '#cbd5e1' }}>{p.text}</p>
+                    <p className="line-clamp-4 whitespace-pre-line" style={{ color: C.text2 }}>{p.text}</p>
                     <div className="text-[10px] mt-2" style={{ color: C.muted }}>Origem: {p.origin}{p.approvedBy ? ` · Autorizado por: ${p.approvedBy}` : ''}{p.attempts ? ` · ${p.attempts} nova tentativa` : ''}</div>
                     {p.metrics && (
                       <div className="grid grid-cols-4 gap-1 mt-2 text-center">
@@ -135,7 +138,7 @@ function Automacao() {
                 <div className="text-[11px]" style={{ color: C.muted }}>{r.author} · há {fmtAgo(r.at, s.now)}</div>
                 <div>{r.comment}</div>
                 {r.reply ? (
-                  <div className="text-xs mt-1 pl-3 border-l-2" style={{ borderColor: C.pos, color: '#bbf7d0' }}>Resposta automática: {r.reply}</div>
+                  <div className="text-xs mt-1 pl-3 border-l-2" style={{ borderColor: C.pos, color: '#166534' }}>Resposta automática: {r.reply}</div>
                 ) : (
                   <div className="text-xs mt-1" style={{ color: C.accent }}>Encaminhado à caixa de entrada (negativo, pausa ativa ou nível A0)</div>
                 )}

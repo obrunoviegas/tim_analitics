@@ -26,8 +26,8 @@ function Casos() {
             <li key={c.id}>
               <button
                 onClick={() => nav({ to: '/a-sala/casos', search: { id: c.id } })}
-                className="w-full text-left rounded-lg px-3 py-2.5 hover:bg-white/5"
-                style={c.id === sel?.id ? { background: '#f5b40014', outline: `1px solid ${C.accent}55` } : {}}
+                className="w-full text-left rounded-lg px-3 py-2.5 hover:bg-black/[0.03]"
+                style={c.id === sel?.id ? { background: C.soft, outline: `1px solid ${C.accent}55` } : {}}
               >
                 <div className="flex items-center gap-2 text-[11px]">
                   <span style={{ color: C.muted }}>{c.code}</span>
@@ -79,7 +79,7 @@ function Detail({ caseId }: { caseId: string }) {
         <ol className="flex mt-4 gap-1">
           {FLOW.map((st, i) => (
             <li key={st} className="flex-1">
-              <div className="h-1.5 rounded-full" style={{ background: i <= stepIdx ? C.accent : '#1e2b47' }} />
+              <div className="h-1.5 rounded-full" style={{ background: i <= stepIdx ? C.accent : C.track }} />
               <div className="text-[10px] mt-1" style={{ color: i === stepIdx ? C.accent : C.muted }}>{st}</div>
             </li>
           ))}
@@ -122,7 +122,7 @@ function Detail({ caseId }: { caseId: string }) {
                   <li key={f.id} className="flex items-start gap-3 text-sm">
                     <input
                       type="checkbox"
-                      className="mt-1 accent-amber-400"
+                      className="mt-1 accent-purple-700"
                       checked={!!c.draft!.checked[f.id]}
                       disabled={c.state !== 'Checagem' || !isJ}
                       onChange={(e) => actions.checkFact(c.id, f.id, e.target.checked)}

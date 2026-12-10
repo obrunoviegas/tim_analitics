@@ -51,9 +51,9 @@ function Painel() {
               <BarChart data={data} margin={{ left: -20 }}>
                 <XAxis dataKey="h" tick={{ fill: C.muted, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: C.muted, fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ background: C.panel, border: `1px solid ${C.border}`, borderRadius: 8 }} cursor={{ fill: '#ffffff08' }} />
+                <Tooltip contentStyle={{ background: C.panel, border: `1px solid ${C.border}`, borderRadius: 8 }} cursor={{ fill: '#5b2a860d' }} />
                 <RBar dataKey="Negativo" stackId="a" fill={C.neg} />
-                <RBar dataKey="Neutro" stackId="a" fill="#475569" />
+                <RBar dataKey="Neutro" stackId="a" fill="#c9c2d6" />
                 <RBar dataKey="Positivo" stackId="a" fill={C.pos} radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -92,8 +92,8 @@ function Painel() {
                       <span className="ml-auto tabular-nums font-semibold" style={{ color: frac > 0.75 ? C.neg : C.text }}>{fmtLeft(c.deadline, now)}</span>
                     </div>
                     <div className="text-sm truncate">{c.title}</div>
-                    <div className="h-1 mt-1 rounded-full" style={{ background: '#1e2b47' }}>
-                      <div className="h-full rounded-full" style={{ width: `${Math.min(100, frac * 100)}%`, background: frac > 0.75 ? C.neg : frac > 0.5 ? '#eab308' : C.pos }} />
+                    <div className="h-1 mt-1 rounded-full" style={{ background: C.track }}>
+                      <div className="h-full rounded-full" style={{ width: `${Math.min(100, frac * 100)}%`, background: frac > 0.75 ? C.neg : frac > 0.5 ? '#b98900' : C.pos }} />
                     </div>
                   </Link>
                 </li>
@@ -107,7 +107,7 @@ function Painel() {
             {risks.slice(0, 7).map((r) => (
               <li key={r.key} className="flex items-center gap-3 text-sm">
                 <span className="w-36 truncate">{themeName(r.key)}</span>
-                <div className="flex-1 h-2 rounded-full" style={{ background: '#1e2b47' }}>
+                <div className="flex-1 h-2 rounded-full" style={{ background: C.track }}>
                   <div className="h-full rounded-full transition-all" style={{ width: `${r.value}%`, background: riskColor(r.value) }} />
                 </div>
                 <span className="w-8 text-right tabular-nums font-semibold" style={{ color: riskColor(r.value) }}>{r.value}</span>

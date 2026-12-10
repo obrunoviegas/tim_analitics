@@ -54,7 +54,7 @@ function Inbox() {
             const open = openId === m.id;
             return (
               <Fragment key={m.id}>
-                <tr key={m.id} className="border-t align-top hover:bg-white/[0.02] cursor-pointer" style={{ borderColor: C.border }} onClick={() => setOpenId(open ? null : m.id)}>
+                <tr key={m.id} className="border-t align-top hover:bg-black/[0.02] cursor-pointer" style={{ borderColor: C.border }} onClick={() => setOpenId(open ? null : m.id)}>
                   <td className="py-2.5 tabular-nums text-xs" style={{ color: C.muted }}>{fmtAgo(m.at, s.now)}</td>
                   <td className="text-xs pr-3"><div>{m.source.name}</div><div style={{ color: C.muted }}>{m.source.type === 'rede' ? m.author : 'imprensa'}</div></td>
                   <td className="pr-3 max-w-md"><div className="font-medium">{m.title}</div>{m.source.type === 'imprensa' && <div className="text-xs truncate" style={{ color: C.muted }}>{m.text}</div>}</td>

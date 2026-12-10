@@ -24,7 +24,7 @@ function RadarPage() {
           <ul className="space-y-1">
             {themes.map((r) => (
               <li key={r.key}>
-                <button onClick={() => setSel(r.key)} className="w-full flex items-center gap-3 text-sm rounded-md px-2 py-1.5 hover:bg-white/5" style={sel?.key === r.key ? { background: '#f5b40014' } : {}}>
+                <button onClick={() => setSel(r.key)} className="w-full flex items-center gap-3 text-sm rounded-md px-2 py-1.5 hover:bg-black/[0.03]" style={sel?.key === r.key ? { background: C.soft } : {}}>
                   <span className="w-36 text-left truncate">{r.label}</span>
                   <div className="flex-1"><Bar value={r.value / 100} color={riskColor(r.value)} /></div>
                   <span className="w-8 text-right font-semibold tabular-nums" style={{ color: riskColor(r.value) }}>{r.value}</span>
@@ -38,7 +38,7 @@ function RadarPage() {
           {sel && (
             <>
               {sel.value >= LIMIT && (
-                <div className="rounded-md px-3 py-2 mb-3 text-sm font-semibold" style={{ background: '#ef444422', color: '#fca5a5' }}>
+                <div className="rounded-md px-3 py-2 mb-3 text-sm font-semibold" style={{ background: '#fdecec', color: '#b91c1c' }}>
                   Pode virar crise: acima do limite. Sugestão: pauta positiva sobre o tema e resposta preparada. Na fase 3, postagens automáticas de rotina sobre o tema ficam bloqueadas sozinhas.
                 </div>
               )}

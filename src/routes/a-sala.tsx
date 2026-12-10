@@ -31,11 +31,11 @@ function Shell() {
   const novas = s.mentions.filter((m) => m.status === 'nova').length;
   const abertos = s.cases.filter((c) => c.state !== 'Encerrado').length;
   return (
-    <div className="min-h-screen flex" style={{ background: C.bg, color: C.text, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <aside className="w-60 shrink-0 border-r flex flex-col" style={{ borderColor: C.border, background: C.panel2 }}>
+    <div className="min-h-screen flex" style={{ background: C.bg, color: C.text, fontFamily: 'Lato, system-ui, sans-serif' }}>
+      <aside className="w-60 shrink-0 border-r flex flex-col" style={{ borderColor: C.border, background: C.panel }}>
         <div className="px-5 pt-5 pb-4">
           <div className="text-[11px] tracking-[0.25em] uppercase" style={{ color: C.accent }}>Pibonate</div>
-          <div className="text-xl font-bold" style={{ fontFamily: 'Bricolage Grotesque, Inter, sans-serif' }}>{PRODUCT_NAME}</div>
+          <div className="text-[26px] font-black italic leading-none mt-1" style={{ color: C.accent }}>{PRODUCT_NAME}</div>
           <div className="text-[11px] mt-1" style={{ color: C.muted }}>{CLIENT_NAME}</div>
         </div>
         <nav className="flex-1 px-2 space-y-0.5">
@@ -44,22 +44,22 @@ function Shell() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: 'exact' in n }}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5"
-              activeProps={{ style: { background: '#f5b40018', color: C.accent } }}
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-black/[0.03]"
+              activeProps={{ style: { background: C.soft, color: C.accent, fontWeight: 700 } }}
               inactiveProps={{ style: { color: C.text } }}
             >
               <n.icon size={16} />
               <span className="flex-1">{n.label}</span>
               {n.label === 'Caixa de entrada' && novas > 0 && <span className="text-[10px] rounded-full px-1.5 py-0.5" style={{ background: C.neg, color: 'white' }}>{novas}</span>}
-              {n.label === 'Casos e respostas' && abertos > 0 && <span className="text-[10px] rounded-full px-1.5 py-0.5" style={{ background: '#1e2b47' }}>{abertos}</span>}
+              {n.label === 'Casos e respostas' && abertos > 0 && <span className="text-[10px] rounded-full px-1.5 py-0.5" style={{ background: C.track }}>{abertos}</span>}
             </Link>
           ))}
           {import.meta.env.VITE_STATIC ? (
-            <Link to="/telao" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/5 mt-3 border" style={{ borderColor: C.border, color: C.text }}>
+            <Link to="/telao" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-black/[0.03] mt-3 border" style={{ borderColor: C.border, color: C.text }}>
               <Tv size={16} /> Modo sala (4 telas)
             </Link>
           ) : (
-            <a href="/telao" onClick={(e) => { e.preventDefault(); window.open('/telao', 'sala-telao'); }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/5 mt-3 border" style={{ borderColor: C.border }}>
+            <a href="/telao" onClick={(e) => { e.preventDefault(); window.open('/telao', 'sala-telao'); }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-black/[0.03] mt-3 border" style={{ borderColor: C.border }}>
               <Tv size={16} /> Modo sala (4 telas)
             </a>
           )}
@@ -81,10 +81,10 @@ function Shell() {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <div className="px-6 py-1.5 text-[11px] text-center font-medium" style={{ background: '#f5b40022', color: C.accent }}>
+        <div className="px-6 py-1.5 text-[11px] text-center font-medium" style={{ background: '#fff6d6', color: '#6b5200' }}>
           Simulação com dados fictícios. Veículos, perfis, pessoas e números são inventados; nada é coletado nem postado de verdade.
         </div>
-        <header className="flex items-center gap-3 px-6 py-3 border-b" style={{ borderColor: C.border }}>
+        <header className="flex items-center gap-3 px-6 py-3 border-b" style={{ borderColor: C.border, background: C.panel }}>
           <span className="flex items-center gap-2 text-xs" style={{ color: C.muted }}>
             <span className="relative flex h-2.5 w-2.5">
               {s.running && <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: C.pos }} />}
