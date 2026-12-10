@@ -3,7 +3,7 @@ import { COMMENT_LIBRARY } from '@/sala/data';
 import { actions, fmtAgo, fmtTime, useSala, type Level, type Piece, type PieceStatus } from '@/sala/store';
 import { Btn, C, Panel, Pill } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/automacao')({ component: Automacao });
+export const Route = createFileRoute('/a-sala/automacao')({ component: Automacao });
 
 const LEVELS: { id: Level; label: string; desc: string }[] = [
   { id: 'A0', label: 'A0 · Manual', desc: 'IA cria, pessoa posta' },

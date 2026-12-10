@@ -3,7 +3,7 @@ import { THEMES, themeName } from '@/sala/data';
 import { fmtTime, HOUR, useSala } from '@/sala/store';
 import { Btn, C, Panel, Stat } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/relatorio')({ component: Relatorio });
+export const Route = createFileRoute('/a-sala/relatorio')({ component: Relatorio });
 
 function csv(rows: (string | number)[][]) {
   return rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(';')).join('\n');

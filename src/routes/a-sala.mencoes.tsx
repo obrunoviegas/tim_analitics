@@ -4,7 +4,7 @@ import { CITIES, THEMES, themeName, type Sentiment } from '@/sala/data';
 import { actions, fmtAgo, severityFor, useSala } from '@/sala/store';
 import { Btn, C, Panel, SENT, SentPill, SevPill } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/mencoes')({ component: Inbox });
+export const Route = createFileRoute('/a-sala/mencoes')({ component: Inbox });
 
 const sel = 'rounded-md px-2 py-1.5 text-xs border outline-none';
 const selStyle = { background: C.bg, borderColor: C.border, color: C.text };
@@ -65,10 +65,10 @@ function Inbox() {
                   <td className="pl-2">{sev && <SevPill s={sev} />}</td>
                   <td className="text-right whitespace-nowrap space-x-1" onClick={(e) => e.stopPropagation()}>
                     {m.status === 'caso' ? (
-                      <Btn onClick={() => nav({ to: '/sala-de-guerra/casos', search: { id: m.caseId } })}>Ver caso</Btn>
+                      <Btn onClick={() => nav({ to: '/a-sala/casos', search: { id: m.caseId } })}>Ver caso</Btn>
                     ) : (
                       <>
-                        <Btn kind="primary" onClick={() => { const id = actions.openCase(m.id); nav({ to: '/sala-de-guerra/casos', search: { id } }); }}>Abrir caso</Btn>
+                        <Btn kind="primary" onClick={() => { const id = actions.openCase(m.id); nav({ to: '/a-sala/casos', search: { id } }); }}>Abrir caso</Btn>
                         <Btn kind="ok" onClick={() => actions.setMentionStatus(m.id, 'positiva')}>Pauta +</Btn>
                         <Btn onClick={() => actions.setMentionStatus(m.id, m.status === 'nova' ? 'triada' : 'descartada')}>{m.status === 'nova' ? 'Triar' : 'Descartar'}</Btn>
                       </>

@@ -7,7 +7,7 @@ import { CLIENT_NAME, PRODUCT_NAME } from '@/sala/data';
 import { actions, ROLES, useSala, type Role } from '@/sala/store';
 import { Btn, C, ClientOnly, SEV } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra')({
+export const Route = createFileRoute('/a-sala')({
   head: () => ({ meta: [{ title: `${PRODUCT_NAME} · simulação` }] }),
   component: () => (
     <ClientOnly>
@@ -17,13 +17,13 @@ export const Route = createFileRoute('/sala-de-guerra')({
 });
 
 const NAV = [
-  { to: '/sala-de-guerra', label: 'Painel', icon: LayoutDashboard, exact: true },
-  { to: '/sala-de-guerra/mencoes', label: 'Caixa de entrada', icon: Inbox },
-  { to: '/sala-de-guerra/casos', label: 'Casos e respostas', icon: FolderKanban },
-  { to: '/sala-de-guerra/fatos', label: 'Fatos e pautas', icon: BookCheck },
-  { to: '/sala-de-guerra/automacao', label: 'Criação e postagem', icon: Send },
-  { to: '/sala-de-guerra/radar', label: 'Radar de risco', icon: Radar },
-  { to: '/sala-de-guerra/relatorio', label: 'Relatório e auditoria', icon: FileBarChart },
+  { to: '/a-sala', label: 'Painel', icon: LayoutDashboard, exact: true },
+  { to: '/a-sala/mencoes', label: 'Caixa de entrada', icon: Inbox },
+  { to: '/a-sala/casos', label: 'Casos e respostas', icon: FolderKanban },
+  { to: '/a-sala/fatos', label: 'Fatos e pautas', icon: BookCheck },
+  { to: '/a-sala/automacao', label: 'Criação e postagem', icon: Send },
+  { to: '/a-sala/radar', label: 'Radar de risco', icon: Radar },
+  { to: '/a-sala/relatorio', label: 'Relatório e auditoria', icon: FileBarChart },
 ] as const;
 
 function Shell() {

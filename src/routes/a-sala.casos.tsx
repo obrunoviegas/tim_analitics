@@ -5,7 +5,7 @@ import { themeName } from '@/sala/data';
 import { actions, fmtAgo, fmtLeft, fmtTime, useSala, type CaseState } from '@/sala/store';
 import { Btn, C, Panel, SentPill, SevPill } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/casos')({
+export const Route = createFileRoute('/a-sala/casos')({
   validateSearch: (s: Record<string, unknown>): { id?: string } => ({ id: typeof s.id === 'string' ? s.id : undefined }),
   component: Casos,
 });
@@ -25,7 +25,7 @@ function Casos() {
           {s.cases.map((c) => (
             <li key={c.id}>
               <button
-                onClick={() => nav({ to: '/sala-de-guerra/casos', search: { id: c.id } })}
+                onClick={() => nav({ to: '/a-sala/casos', search: { id: c.id } })}
                 className="w-full text-left rounded-lg px-3 py-2.5 hover:bg-white/5"
                 style={c.id === sel?.id ? { background: '#f5b40014', outline: `1px solid ${C.accent}55` } : {}}
               >

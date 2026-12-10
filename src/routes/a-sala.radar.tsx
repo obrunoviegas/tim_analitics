@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { computeRisk, useSala } from '@/sala/store';
 import { Bar, C, MGMap, Panel, riskColor } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/radar')({ component: RadarPage });
+export const Route = createFileRoute('/a-sala/radar')({ component: RadarPage });
 
 function RadarPage() {
   const s = useSala();

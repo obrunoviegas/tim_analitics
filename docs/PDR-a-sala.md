@@ -1,15 +1,15 @@
-# PDR · Plataforma Sala de Guerra (Pibonate)
+# PDR · Plataforma A SALA (Pibonate)
 
 **Documento de requisitos de produto e desenho técnico**
 
 | Campo | Valor |
 | --- | --- |
-| Versão | 1.1 (rascunho para validação; inclui automação de criação e postagem) |
+| Versão | 1.2 (rascunho para validação; inclui automação de criação e postagem; produto renomeado para A SALA) |
 | Data | 10/12/2026 |
 | Autor | Head de Desenvolvimento |
 | Base | Conversa "proposta Pibonate e Sala de Guerra" (9 e 10/12/2026), proposta consolidada, storyboard e locução do vídeo, Plano_de_Implementacao_v2.pdf (conforme resumido na conversa) |
 | Status | Aguardando validação comercial e do cliente |
-| Nome do produto | "Sala de Guerra" é nome de trabalho. O nome exibido é configurável (ver seção 13, pendência P5) |
+| Nome do produto | **A SALA** (definido em 10/12/2026, substitui o nome de trabalho "Sala de Guerra"). O nome exibido continua configurável |
 
 ---
 
@@ -74,7 +74,7 @@ O que a conversa deixa definido e o que isso exige do sistema:
 | Cenas 2, 6 e 7 do vídeo | Mesa oval, poucos profissionais, 4 telas: noticiário, dashboard, mapa de Minas com pinos, feed de rede social | Modo "sala" com 4 telas definidas, para TVs na parede |
 | Deck completo e PDF do monitoramento | Retirado "ou automação" de "não usa perfis falsos ou automação", porque o monitoramento prevê respostas automatizadas | Há automação na coleta, na criação e na postagem, sempre em contas oficiais e com aprovação registrada. Nunca em nome de pessoas (RN-01, RN-02, M11) |
 | Pedido de 10/12 | "E automações para criar e postar" | Módulo M11: criação de peças por IA, agendamento e postagem automática nas redes oficiais, respostas a comentários por biblioteca aprovada |
-| Análise da página externa | Riscos: nome e tom ("Sala de Guerra", "Acesso restrito", "robôs") e link público | Tudo atrás de login com MFA; nome exibido configurável; nada de páginas públicas com dados do cliente |
+| Análise da página externa | Riscos: nome e tom ("Sala de Guerra", "Acesso restrito", "robôs") e link público | Produto renomeado para A SALA; tudo atrás de login com MFA; nada de páginas públicas com dados do cliente |
 | Pergunta 7 | Painel central e manutenção da plataforma sem responsável | Este PDR cria o papel de engenharia da plataforma (seção 9) |
 
 ### 3.1 Alertas que levo para a mesa comercial
@@ -607,7 +607,7 @@ Cerimônias: alinhamento diário de 15 minutos com a coordenação editorial dur
 | Promessa (locução e proposta) | Requisitos |
 | --- | --- |
 | "Uma notícia negativa leva minutos para viralizar" | O1, RF-102, RF-103, RF-301 a RF-304 |
-| "Na Sala de Guerra, ela é identificada rapidamente" | RF-701 a RF-703, meta de coleta para alerta |
+| "Na Sala de Guerra, ela é identificada rapidamente" (locução atual; ajustar para "Na Sala…", ver P17) | RF-701 a RF-703, meta de coleta para alerta |
 | "Robôs monitoram imprensa e redes, e a IA classifica cada menção por tema e sentimento" | M1, RF-201, RF-202 |
 | "A IA prepara a minuta, o jornalista confere os dados, e a resposta sai em até 24 horas, com fatos" | RF-402 a RF-408, RN-03, RN-04, RN-05 |
 | "Toda semana, um programa próprio mostra o que avançou" | M5, M6 |
@@ -631,7 +631,7 @@ Cerimônias: alinhamento diário de 15 minutos com a coordenação editorial dur
 | Classificação errada gera alarme falso ou perde crise | Média | Alto | Correção humana, conjunto de teste, revisão semanal, limites ajustáveis |
 | Minuta com dado incorreto | Média | Alto | RN-03 e RN-04: fato sem fonte bloqueia a aprovação |
 | Aprovação do cliente atrasa e estoura as 24 h | Alta | Alto | Aprovação pelo celular, escalonamento, relatório separando tempos, cláusula contratual |
-| Tom do nome "Sala de Guerra" vazar para o público | Média | Médio | Nome exibido configurável; nada público; modo discreto na sala |
+| Materiais antigos com o nome "Sala de Guerra" circularem | Média | Médio | Atualizar decks, vídeo e página externa para A SALA (P17); nada público; modo discreto na sala |
 | Vazamento de dados ou de estratégia | Baixa | Alto | MFA, auditoria, tokens de dispositivo, teste de segurança, sem links públicos |
 | Equipe de 2 pessoas sobrecarregada nos meses 1 a 6 | Alta | Médio | Alertas por severidade, silêncio fora de horário exceto S1, minutas por IA |
 | Questionamento eleitoral ou jurídico do uso | Baixa | Alto | RN-08, parecer jurídico antes da fase 3 |
@@ -651,7 +651,7 @@ Cerimônias: alinhamento diário de 15 minutos com a coordenação editorial dur
 | P2 | Nome do aprovador do cliente (capa ainda com "[nome do secretário]") | Cliente | Fluxo de aprovação não funciona sem aprovador |
 | P3 | Divergência de R$ 25 mil contra R$ 18 mil na fase 2 do canal (deck de 11 slides antigo) | Comercial | Não afeta o sistema; afeta o contrato. Recomendo retirar o deck antigo de circulação |
 | P4 | Valor da fase 3 do monitoramento | Comercial, com custos da seção 9.4 | Sem ele, não há sustentação nem radar completo |
-| P5 | Nome exibido do produto ("Sala de Guerra" ou alternativa mais neutra) | Comercial e cliente | Só texto; o sistema já nasce configurável |
+| P5 | ~~Nome exibido do produto~~ Resolvido: **A SALA** | — | — |
 | P6 | Mapear os nove papéis e os três sob demanda da página externa para os papéis da seção 4 | Coordenação | Permissões da fase 2 do canal |
 | P7 | Mensageiro corporativo para alertas | Cliente | Alertas ficam só no e-mail e no navegador |
 | P8 | Base legal LGPD e regras eleitorais aplicáveis | Jurídico do cliente | Bloqueia a fase 3 |
@@ -663,6 +663,7 @@ Cerimônias: alinhamento diário de 15 minutos com a coordenação editorial dur
 | P14 | Nível de automação de cada tipo de peça (A0 a A3) e se o cliente aceita aprovação por modelo | Coordenação e cliente | Sem A2, toda peça depende da aprovação do cliente, o que limita o volume |
 | P15 | Guia de estilo, modelos visuais e acervo de imagens do cliente | Cliente | Cards saem com modelo genérico |
 | P16 | Precificação da automação: incluída na fase 3 ou cobrada como módulo | Comercial | O valor atual das fases 1 e 2 não previa postagem automática |
+| P17 | Atualizar para A SALA os materiais que ainda citam "Sala de Guerra": decks, página externa e o vídeo (falas 2 e 7 da locução e título final) | Comercial | Nome antigo continua circulando com o cliente |
 
 ---
 

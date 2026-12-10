@@ -1,8 +1,8 @@
-// Dados fictícios para a simulação da plataforma Sala de Guerra.
+// Dados fictícios para a simulação da plataforma A SALA.
 // Veículos, perfis, pessoas e fatos são inventados. Os municípios são reais
 // apenas para posicionar os pinos no mapa de Minas Gerais.
 
-export const PRODUCT_NAME = 'Sala de Guerra';
+export const PRODUCT_NAME = 'A SALA';
 export const CLIENT_NAME = 'Secretaria de Estado (cliente fictício)';
 
 export type Sentiment = 'pos' | 'neu' | 'neg';

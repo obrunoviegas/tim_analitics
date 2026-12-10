@@ -5,7 +5,7 @@ import { CITIES, THEMES, themeName, type Fact } from '@/sala/data';
 import { actions, computeRisk, fmtAgo, useSala } from '@/sala/store';
 import { Btn, C, Panel, riskColor } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/fatos')({ component: Fatos });
+export const Route = createFileRoute('/a-sala/fatos')({ component: Fatos });
 
 const inp = 'rounded-md px-2 py-1.5 text-xs border outline-none';
 const st = { background: C.bg, borderColor: C.border, color: C.text };
@@ -37,7 +37,7 @@ function Fatos() {
                   <td className="text-xs">{f.city}</td>
                   <td className="text-[11px] pr-2" style={{ color: C.muted }}>{f.source}<br />{f.date}</td>
                   <td className="text-right">
-                    <Btn kind="primary" onClick={() => { actions.generatePackage(f.id); nav({ to: '/sala-de-guerra/automacao' }); }}><Sparkles size={12} className="inline" /> Criar peças</Btn>
+                    <Btn kind="primary" onClick={() => { actions.generatePackage(f.id); nav({ to: '/a-sala/automacao' }); }}><Sparkles size={12} className="inline" /> Criar peças</Btn>
                   </td>
                 </tr>
               ))}

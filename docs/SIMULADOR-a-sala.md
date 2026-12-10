@@ -1,6 +1,6 @@
-# Simulador da plataforma Sala de Guerra
+# Simulador da plataforma A SALA
 
-Protótipo navegável do PDR (`docs/PDR-sala-de-guerra.md`), com **dados fictícios**. Nada é coletado nem postado de verdade: veículos, perfis, pessoas, fatos e números são inventados. Os municípios são reais apenas para posicionar os pinos no mapa de Minas.
+Protótipo navegável do PDR (`docs/PDR-a-sala.md`), com **dados fictícios**. Nada é coletado nem postado de verdade: veículos, perfis, pessoas, fatos e números são inventados. Os municípios são reais apenas para posicionar os pinos no mapa de Minas.
 
 ## Como rodar
 
@@ -9,7 +9,7 @@ bun install
 bun run dev
 ```
 
-Abra `http://localhost:5173/sala-de-guerra`. O modo sala abre pelo menu ("Modo sala (4 telas)") ou em `/telao`; `/telao?tela=1` a `?tela=4` mostra uma tela por TV. Tecla **D** liga o modo discreto.
+Abra `http://localhost:5173/a-sala`. O modo sala abre pelo menu ("Modo sala (4 telas)") ou em `/telao`; `/telao?tela=1` a `?tela=4` mostra uma tela por TV. Tecla **D** liga o modo discreto.
 
 ## O que dá para simular
 

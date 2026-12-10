@@ -5,7 +5,7 @@ import { themeName } from '@/sala/data';
 import { computeRisk, fmtAgo, fmtLeft, HOUR, useSala } from '@/sala/store';
 import { C, MGMap, Panel, riskColor, SentPill, SevPill, Stat } from '@/sala/ui';
 
-export const Route = createFileRoute('/sala-de-guerra/')({ component: Painel });
+export const Route = createFileRoute('/a-sala/')({ component: Painel });
 
 export function hourly(mentions: { at: number; sentiment: string }[], now: number) {
   const rows = Array.from({ length: 24 }, (_, i) => {
@@ -65,7 +65,7 @@ function Painel() {
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        <Panel title="Últimas menções" right={<Link to="/sala-de-guerra/mencoes" className="text-xs" style={{ color: C.accent }}>Caixa de entrada →</Link>}>
+        <Panel title="Últimas menções" right={<Link to="/a-sala/mencoes" className="text-xs" style={{ color: C.accent }}>Caixa de entrada →</Link>}>
           <ul className="space-y-2.5">
             {latest.map((m) => (
               <li key={m.id} className="text-sm">
@@ -78,13 +78,13 @@ function Painel() {
             ))}
           </ul>
         </Panel>
-        <Panel title="Casos e prazo de 24 h" right={<Link to="/sala-de-guerra/casos" className="text-xs" style={{ color: C.accent }}>Ver casos →</Link>}>
+        <Panel title="Casos e prazo de 24 h" right={<Link to="/a-sala/casos" className="text-xs" style={{ color: C.accent }}>Ver casos →</Link>}>
           <ul className="space-y-3">
             {open.slice(0, 6).map((c) => {
               const frac = (now - c.createdAt) / (c.deadline - c.createdAt);
               return (
                 <li key={c.id}>
-                  <Link to="/sala-de-guerra/casos" search={{ id: c.id }} className="block">
+                  <Link to="/a-sala/casos" search={{ id: c.id }} className="block">
                     <div className="flex items-center gap-2 text-[11px]">
                       <span style={{ color: C.muted }}>{c.code}</span>
                       <SevPill s={c.severity} />
@@ -102,7 +102,7 @@ function Painel() {
             {!open.length && <li className="text-sm" style={{ color: C.muted }}>Nenhum caso aberto.</li>}
           </ul>
         </Panel>
-        <Panel title="Temas sensíveis" right={<Link to="/sala-de-guerra/radar" className="text-xs" style={{ color: C.accent }}>Radar →</Link>}>
+        <Panel title="Temas sensíveis" right={<Link to="/a-sala/radar" className="text-xs" style={{ color: C.accent }}>Radar →</Link>}>
           <ul className="space-y-2.5">
             {risks.slice(0, 7).map((r) => (
               <li key={r.key} className="flex items-center gap-3 text-sm">
