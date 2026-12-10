@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { CITIES, MG_OUTLINE, type Mention, type Sentiment, type Severity } from './data';
+import mapaMinas from '@/assets/mapa_minas_gerais.svg';
+import { CITIES, type Mention, type Sentiment, type Severity } from './data';
 
 // Paleta clara inspirada nos materiais institucionais de Minas
 // (roxo como cor principal, amarelo como destaque, tipografia Lato).
@@ -105,53 +106,52 @@ export function Stat({ label, value, sub, color }: { label: string; value: React
 }
 
 // ── Mapa de Minas Gerais ─────────────────────────────────────
+// Base: src/assets/mapa_minas_gerais.svg (1200 × 900). Os pinos são
+// desenhados por cima, no mesmo sistema de coordenadas do arquivo.
 
-const LON0 = -51.3, LON1 = -39.7, LAT0 = -14.0, LAT1 = -23.1;
-const W = 600, H = 505;
-const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * W;
-const py = (lat: number) => ((lat - LAT0) / (LAT1 - LAT0)) * H;
-const OUTLINE = MG_OUTLINE.map(([lo, la], i) => `${i ? 'L' : 'M'}${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ') + 'Z';
+const VB_W = 1200, VB_H = 900, OFF_X = 130, OFF_Y = 85; // translate do <g> do arquivo
+const X0 = 100, X1 = 975, Y0 = 72, Y1 = 705; // área do contorno onde cabem os municípios
+const LON0 = -51.05, LON1 = -39.95, LAT0 = -14.25, LAT1 = -22.9;
+const px = (lon: number) => OFF_X + X0 + ((lon - LON0) / (LON1 - LON0)) * (X1 - X0);
+const py = (lat: number) => OFF_Y + Y0 + ((lat - LAT0) / (LAT1 - LAT0)) * (Y1 - Y0);
 
 export function MGMap({ mentions, now, windowMs = 3600_000, big = false, onCity }: { mentions: Mention[]; now: number; windowMs?: number; big?: boolean; onCity?: (c: string) => void }) {
   const recent = mentions.filter((m) => m.at > now - windowMs);
   const byCity = new Map<string, Mention[]>();
   recent.forEach((m) => byCity.set(m.city, [...(byCity.get(m.city) ?? []), m]));
+  const fs = big ? 28 : 34;
   return (
-    <svg viewBox={`-10 -10 ${W + 20} ${H + 20}`} className="w-full h-full">
-      <defs>
-        <radialGradient id="mgfill" cx="50%" cy="45%" r="70%">
-          <stop offset="0%" stopColor="#f6f2fb" />
-          <stop offset="100%" stopColor="#ebe4f4" />
-        </radialGradient>
-      </defs>
-      <path d={OUTLINE} fill="url(#mgfill)" stroke="#b7a3d3" strokeWidth={1.5} />
-      {CITIES.map((c) => {
-        const ms = byCity.get(c.name) ?? [];
-        const x = px(c.lon), y = py(c.lat);
-        const neg = ms.filter((m) => m.sentiment === 'neg').length;
-        const pos = ms.filter((m) => m.sentiment === 'pos').length;
-        const color = !ms.length ? '#cdc5da' : neg > pos ? C.neg : pos > neg ? C.pos : C.neu;
-        const r = ms.length ? Math.min(16, 4 + Math.sqrt(ms.length) * 3) : 2.5;
-        const fresh = ms.some((m) => now - m.at < 120_000);
-        return (
-          <g key={c.name} onClick={() => onCity?.(c.name)} style={{ cursor: onCity ? 'pointer' : 'default' }}>
-            {fresh && (
-              <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={2}>
-                <animate attributeName="r" from={r} to={r + 22} dur="1.6s" repeatCount="indefinite" />
-                <animate attributeName="opacity" from="0.9" to="0" dur="1.6s" repeatCount="indefinite" />
-              </circle>
-            )}
-            <circle cx={x} cy={y} r={r} fill={color} fillOpacity={ms.length ? 0.85 : 1} stroke="#fff" strokeWidth={1.5} />
-            {(ms.length >= 2 || big) && ms.length > 0 && (
-              <text x={x + r + 3} y={y + 4} fontSize={big ? 13 : 11} fill={C.text} style={{ paintOrder: 'stroke', stroke: '#fff', strokeWidth: 3 }}>
-                {c.name} · {ms.length}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      <text x={W - 4} y={H + 6} fontSize={10} textAnchor="end" fill={C.muted}>Contorno aproximado · menções da última hora</text>
-    </svg>
+    <div className="relative w-full h-full">
+      <img src={mapaMinas} alt="Mapa de Minas Gerais" className="absolute inset-0 w-full h-full object-contain select-none" draggable={false} />
+      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
+        {CITIES.map((c) => {
+          const ms = byCity.get(c.name) ?? [];
+          const x = px(c.lon), y = py(c.lat);
+          const neg = ms.filter((m) => m.sentiment === 'neg').length;
+          const pos = ms.filter((m) => m.sentiment === 'pos').length;
+          const color = !ms.length ? '#cdc5da' : neg > pos ? C.neg : pos > neg ? C.pos : C.neu;
+          const r = ms.length ? Math.min(36, 11 + Math.sqrt(ms.length) * 7) : 6;
+          const fresh = ms.some((m) => now - m.at < 120_000);
+          return (
+            <g key={c.name} onClick={() => onCity?.(c.name)} style={{ cursor: onCity ? 'pointer' : 'default' }}>
+              <title>{`${c.name}: ${ms.length} menções na última hora`}</title>
+              {fresh && (
+                <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={4}>
+                  <animate attributeName="r" from={r} to={r + 44} dur="1.6s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" from="0.9" to="0" dur="1.6s" repeatCount="indefinite" />
+                </circle>
+              )}
+              <circle cx={x} cy={y} r={r} fill={color} fillOpacity={ms.length ? 0.9 : 1} stroke="#fff" strokeWidth={3} />
+              {ms.length > 0 && (ms.length >= 2 || big) && (
+                <text x={x > 820 ? x - r - 6 : x + r + 6} textAnchor={x > 820 ? 'end' : 'start'} y={y + fs / 3} fontSize={fs} fontWeight={700} fill={C.text} style={{ paintOrder: 'stroke', stroke: '#fff', strokeWidth: 6, fontFamily: 'Lato, system-ui, sans-serif' }}>
+                  {c.name} · {ms.length}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 }
 

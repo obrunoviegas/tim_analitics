@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa de Minas Gerais</title>
+  <desc id="desc">Representação vetorial estilizada do contorno do estado de Minas Gerais, Brasil.</desc>
+  
+  <g transform="translate(130 85)">
+    <path d="M 160,95
+      L 235,62 315,78 365,48 438,66 492,44 548,76 610,70
+      650,103 716,91 759,125 824,119 861,158 916,169
+      938,213 979,230 965,277 1002,310 981,354 1004,392
+      973,426 985,468 949,493 952,536 911,558 895,602
+      850,612 824,652 773,649 744,687 692,678 659,711
+      607,694 567,724 518,703 474,731 431,704 383,718
+      350,682 302,688 277,650 231,646 208,605 164,598
+      151,556 112,534 124,489 88,459 107,418 78,385
+      104,345 82,310 119,279 105,239 141,211 126,169
+      160,145 Z"
+      fill="#f4effa" stroke="#5b2a86" stroke-opacity="0.55" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 160,145 L 235,62 M 315,78 L 365,48 M 438,66 L 492,44
+      M 548,76 L 610,70 M 716,91 L 759,125 M 824,119 L 861,158
+      M 938,213 L 979,230 M 965,277 L 1002,310 M 981,354 L 1004,392
+      M 973,426 L 985,468 M 949,493 L 952,536 M 911,558 L 895,602
+      M 850,612 L 824,652 M 773,649 L 744,687 M 692,678 L 659,711
+      M 607,694 L 567,724 M 518,703 L 474,731 M 431,704 L 383,718
+      M 350,682 L 302,688 M 277,650 L 231,646 M 208,605 L 164,598
+      M 151,556 L 112,534 M 124,489 L 88,459 M 107,418 L 78,385
+      M 104,345 L 82,310 M 119,279 L 105,239 M 141,211 L 126,169"
+      fill="none" stroke="#e9e0f4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <text x="540" y="420" text-anchor="middle" font-family="Lato, Arial, Helvetica, sans-serif" font-size="54" font-weight="900" font-style="italic" letter-spacing="5" fill="#5b2a86" fill-opacity="0.09">MINAS GERAIS</text>
+    <text x="540" y="468" text-anchor="middle" font-family="Lato, Arial, Helvetica, sans-serif" font-size="24" letter-spacing="3" fill="#6e6787" fill-opacity="0.25">BRASIL</text>
+  </g>
+</svg>
