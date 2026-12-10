@@ -50,12 +50,12 @@ export function Panel({ title, right, children, className = '' }: { title?: Reac
   return (
     <section className={`rounded-2xl border flex flex-col min-h-0 shadow-[0_1px_3px_rgba(40,20,70,0.05)] ${className}`} style={{ background: C.panel, borderColor: C.border }}>
       {title && (
-        <header className="flex items-center justify-between px-5 pt-4 pb-1">
+        <header className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-1">
           <h3 className="text-[15px] font-bold" style={{ color: C.text }}>{title}</h3>
           {right}
         </header>
       )}
-      <div className="px-5 pb-5 pt-3 flex-1 min-h-0">{children}</div>
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 flex-1 min-h-0">{children}</div>
     </section>
   );
 }
@@ -86,7 +86,7 @@ export function Btn({ children, onClick, kind = 'ghost', disabled, title, classN
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-lg px-3 py-1.5 text-xs font-bold border transition-opacity hover:opacity-85 disabled:opacity-35 disabled:cursor-not-allowed ${className}`}
+      className={`rounded-lg px-3 py-2 sm:py-1.5 text-xs font-bold border transition-opacity hover:opacity-85 disabled:opacity-35 disabled:cursor-not-allowed ${className}`}
       style={{ background: styles.background, color: styles.color, borderColor: styles.border }}
     >
       {children}
@@ -96,9 +96,9 @@ export function Btn({ children, onClick, kind = 'ghost', disabled, title, classN
 
 export function Stat({ label, value, sub, color }: { label: string; value: ReactNode; sub?: ReactNode; color?: string }) {
   return (
-    <div className="rounded-2xl border px-5 py-4 shadow-[0_1px_3px_rgba(40,20,70,0.05)]" style={{ background: C.panel, borderColor: C.border }}>
+    <div className="rounded-2xl border px-4 py-3 sm:px-5 sm:py-4 shadow-[0_1px_3px_rgba(40,20,70,0.05)]" style={{ background: C.panel, borderColor: C.border }}>
       <div className="text-xs font-semibold" style={{ color: C.muted }}>{label}</div>
-      <div className="text-[28px] font-black mt-1 tabular-nums leading-none" style={{ color: color ?? C.text }}>{value}</div>
+      <div className="text-[24px] sm:text-[28px] font-black mt-1 tabular-nums leading-none" style={{ color: color ?? C.text }}>{value}</div>
       {sub && <div className="text-[11px] mt-0.5" style={{ color: C.muted }}>{sub}</div>}
     </div>
   );

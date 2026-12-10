@@ -7,7 +7,7 @@ import { Btn, C, Panel, riskColor } from '@/sala/ui';
 
 export const Route = createFileRoute('/a-sala/fatos')({ component: Fatos });
 
-const inp = 'rounded-md px-2 py-1.5 text-xs border outline-none';
+const inp = 'rounded-md px-2 py-2 sm:py-1.5 text-base sm:text-xs border outline-none';
 const st = { background: C.bg, borderColor: C.border, color: C.text };
 const TYPES: Fact['type'][] = ['Investimento', 'Resultado', 'Obra', 'Programa', 'Quem produz'];
 
@@ -21,38 +21,38 @@ function Fatos() {
   const positives = s.mentions.filter((m) => m.status === 'positiva').slice(0, 6);
 
   return (
-    <div className="grid grid-cols-[1fr_380px] gap-4">
+    <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-4">
       <div className="space-y-4 min-w-0">
         <Panel
           title={`Banco de fatos · ${list.length}`}
           right={<select className={inp} style={st} value={theme} onChange={(e) => setTheme(e.target.value)}><option value="">Todos os temas</option>{THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
         >
-          <table className="w-full text-sm">
-            <thead><tr className="text-left text-[11px] uppercase" style={{ color: C.muted }}><th className="py-2">Tipo</th><th>Fato</th><th>Município</th><th>Fonte</th><th /></tr></thead>
+          <div className="overflow-x-auto"><table className="w-full text-sm">
+            <thead><tr className="text-left text-[11px] uppercase" style={{ color: C.muted }}><th className="py-2 hidden sm:table-cell">Tipo</th><th>Fato</th><th className="hidden md:table-cell">Município</th><th className="hidden lg:table-cell">Fonte</th><th /></tr></thead>
             <tbody>
               {list.map((f) => (
                 <tr key={f.id} className="border-t align-top" style={{ borderColor: C.border }}>
-                  <td className="py-2.5 text-xs pr-2" style={{ color: C.accent }}>{f.type}</td>
-                  <td className="pr-3"><div className="font-medium">{f.title}</div><div className="text-xs" style={{ color: C.muted }}>{f.value} · {themeName(f.theme)}</div></td>
-                  <td className="text-xs">{f.city}</td>
-                  <td className="text-[11px] pr-2" style={{ color: C.muted }}>{f.source}<br />{f.date}</td>
+                  <td className="py-2.5 text-xs pr-2 hidden sm:table-cell" style={{ color: C.accent }}>{f.type}</td>
+                  <td className="pr-3 py-2.5"><div className="font-medium">{f.title}</div><div className="text-xs" style={{ color: C.muted }}>{f.value} · {themeName(f.theme)}</div></td>
+                  <td className="text-xs hidden md:table-cell">{f.city}</td>
+                  <td className="text-[11px] pr-2 hidden lg:table-cell" style={{ color: C.muted }}>{f.source}<br />{f.date}</td>
                   <td className="text-right">
                     <Btn kind="primary" onClick={() => { actions.generatePackage(f.id); nav({ to: '/a-sala/automacao' }); }}><Sparkles size={12} className="inline" /> Criar peças</Btn>
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Panel>
 
         <Panel title="Cadastrar fato">
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <select className={inp} style={st} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as Fact['type'] })}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
-            <input className={inp + ' col-span-3'} style={st} placeholder="Título (ex.: Novas creches entregues)" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-            <input className={inp + ' col-span-2'} style={st} placeholder="Dado (ex.: 24 creches, 3.000 vagas)" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />
+            <input className={inp + ' sm:col-span-3'} style={st} placeholder="Título (ex.: Novas creches entregues)" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+            <input className={inp + ' sm:col-span-2'} style={st} placeholder="Dado (ex.: 24 creches, 3.000 vagas)" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />
             <select className={inp} style={st} value={form.theme} onChange={(e) => setForm({ ...form, theme: e.target.value })}>{THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
             <select className={inp} style={st} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })}>{CITIES.map((c) => <option key={c.name}>{c.name}</option>)}</select>
-            <input className={inp + ' col-span-3'} style={st} placeholder="Fonte (obrigatória)" value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} />
+            <input className={inp + ' sm:col-span-3'} style={st} placeholder="Fonte (obrigatória)" value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} />
             <Btn kind="primary" disabled={!form.title || !form.value || !form.source} onClick={() => { actions.addFact(form); setForm({ ...form, title: '', value: '', source: '' }); }}>Salvar fato</Btn>
           </div>
         </Panel>

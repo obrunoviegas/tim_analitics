@@ -19,7 +19,8 @@ function Casos() {
   const sel = s.cases.find((c) => c.id === id) ?? s.cases[0];
 
   return (
-    <div className="grid grid-cols-[360px_1fr] gap-4 h-full">
+    <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] gap-4 h-full">
+      <div className={id ? 'hidden lg:block' : ''}>
       <Panel title={`Casos · ${s.cases.length}`}>
         <ul className="space-y-1 -mx-2">
           {s.cases.map((c) => (
@@ -43,7 +44,13 @@ function Casos() {
           ))}
         </ul>
       </Panel>
-      {sel ? <Detail key={sel.id} caseId={sel.id} /> : <Panel><p style={{ color: C.muted }}>Abra um caso pela caixa de entrada.</p></Panel>}
+      </div>
+      {sel ? (
+        <div className={id ? '' : 'hidden lg:block'}>
+          {id && <button className="lg:hidden mb-3 text-sm font-bold" style={{ color: C.accent }} onClick={() => nav({ to: '/a-sala/casos', search: {} })}>← Todos os casos</button>}
+          <Detail key={sel.id} caseId={sel.id} />
+        </div>
+      ) : <Panel><p style={{ color: C.muted }}>Abra um caso pela caixa de entrada.</p></Panel>}
     </div>
   );
 }
@@ -64,10 +71,10 @@ function Detail({ caseId }: { caseId: string }) {
   return (
     <div className="space-y-4 min-w-0">
       <Panel>
-        <div className="flex items-start gap-4">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 text-xs" style={{ color: C.muted }}>
-              {c.code} <SevPill s={c.severity} /> · {themeName(c.theme)} · {c.city} · dono: {c.owner}
+        <div className="flex flex-wrap items-start gap-3 sm:gap-4">
+          <div className="flex-1 min-w-[220px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" style={{ color: C.muted }}>
+              <span className="whitespace-nowrap">{c.code}</span> <SevPill s={c.severity} /> <span>{themeName(c.theme)} · {c.city}</span> <span>dono: {c.owner}</span>
             </div>
             <h2 className="text-lg font-semibold mt-1">{c.title}</h2>
           </div>
@@ -76,9 +83,9 @@ function Detail({ caseId }: { caseId: string }) {
             <div className="text-2xl font-bold tabular-nums" style={{ color: frac > 0.75 ? C.neg : C.text }}>{c.state === 'Encerrado' || c.state === 'Publicado' ? '—' : fmtLeft(c.deadline, s.now)}</div>
           </div>
         </div>
-        <ol className="flex mt-4 gap-1">
+        <ol className="flex mt-4 gap-1 overflow-x-auto pb-1">
           {FLOW.map((st, i) => (
-            <li key={st} className="flex-1">
+            <li key={st} className="flex-1 min-w-[64px]">
               <div className="h-1.5 rounded-full" style={{ background: i <= stepIdx ? C.accent : C.track }} />
               <div className="text-[10px] mt-1" style={{ color: i === stepIdx ? C.accent : C.muted }}>{st}</div>
             </li>
@@ -86,7 +93,7 @@ function Detail({ caseId }: { caseId: string }) {
         </ol>
       </Panel>
 
-      <div className="grid grid-cols-[1fr_320px] gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4">
         <div className="space-y-4 min-w-0">
           <Panel
             title="Minuta de resposta"
@@ -147,8 +154,8 @@ function Detail({ caseId }: { caseId: string }) {
           {c.state === 'Aprovação do cliente' && (
             <Panel title="Aprovação do cliente">
               {!isClient && <p className="text-xs mb-2" style={{ color: C.accent }}>Troque o perfil para "Aprovador do cliente" (menu à esquerda) para aprovar ou devolver.</p>}
-              <div className="flex gap-2">
-                <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Comentário (opcional)" className="flex-1 rounded-md px-3 py-1.5 text-sm border outline-none" style={{ background: C.bg, borderColor: C.border, color: C.text }} />
+              <div className="flex flex-wrap gap-2">
+                <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Comentário (opcional)" className="flex-1 min-w-[200px] rounded-md px-3 py-2 text-base sm:text-sm border outline-none" style={{ background: C.bg, borderColor: C.border, color: C.text }} />
                 <Btn kind="ok" disabled={!isClient} onClick={() => actions.clientDecision(c.id, true, note)}>Aprovar e agendar postagem</Btn>
                 <Btn kind="danger" disabled={!isClient} onClick={() => actions.clientDecision(c.id, false, note)}>Devolver</Btn>
               </div>
@@ -160,11 +167,11 @@ function Detail({ caseId }: { caseId: string }) {
             <Panel title="Postagem">
               <ul className="space-y-1 text-sm">
                 {pieces.map((p) => (
-                  <li key={p.id} className="flex gap-3">
+                  <li key={p.id} className="flex flex-wrap gap-x-3 gap-y-0.5">
                     <span className="w-24">{p.channel}</span>
                     <span style={{ color: p.status === 'Postado' ? C.pos : C.accent }}>{p.status}</span>
                     <span style={{ color: C.muted }}>{p.postedAt ? `às ${fmtTime(p.postedAt)}` : p.scheduledAt ? `agendado ${fmtTime(p.scheduledAt)}` : ''}</span>
-                    <span className="ml-auto text-[11px]" style={{ color: C.muted }}>Autorizado por: {p.approvedBy}</span>
+                    <span className="w-full sm:w-auto sm:ml-auto text-[11px]" style={{ color: C.muted }}>Autorizado por: {p.approvedBy}</span>
                   </li>
                 ))}
               </ul>

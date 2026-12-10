@@ -34,8 +34,8 @@ function Painel() {
   const latest = s.mentions.slice(0, 8);
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-6 gap-4">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         <Stat label="Menções (24 h)" value={day.length} sub={`${day.filter((m) => m.source.type === 'imprensa').length} imprensa · ${day.filter((m) => m.source.type === 'rede').length} redes`} />
         <Stat label="Negativas" value={`${Math.round((neg / Math.max(1, day.length)) * 100)}%`} color={C.neg} sub={`${neg} menções`} />
         <Stat label="Positivas" value={`${Math.round((pos / Math.max(1, day.length)) * 100)}%`} color={C.pos} sub={`${pos} menções`} />
@@ -44,8 +44,8 @@ function Painel() {
         <Stat label="Maior risco agora" value={risks[0]?.value ?? 0} color={riskColor(risks[0]?.value ?? 0)} sub={risks[0]?.label} />
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <Panel title="Volume por hora e sentimento" className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <Panel title="Volume por hora e sentimento" className="lg:col-span-2">
           <div className="h-64">
             <ResponsiveContainer>
               <BarChart data={data} margin={{ left: -20 }}>
@@ -64,7 +64,7 @@ function Painel() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <Panel title="Últimas menções" right={<Link to="/a-sala/mencoes" className="text-xs" style={{ color: C.accent }}>Caixa de entrada →</Link>}>
           <ul className="space-y-2.5">
             {latest.map((m) => (
@@ -106,12 +106,12 @@ function Painel() {
           <ul className="space-y-2.5">
             {risks.slice(0, 7).map((r) => (
               <li key={r.key} className="flex items-center gap-3 text-sm">
-                <span className="w-36 truncate">{themeName(r.key)}</span>
+                <span className="w-28 sm:w-36 truncate">{themeName(r.key)}</span>
                 <div className="flex-1 h-2 rounded-full" style={{ background: C.track }}>
                   <div className="h-full rounded-full transition-all" style={{ width: `${r.value}%`, background: riskColor(r.value) }} />
                 </div>
                 <span className="w-8 text-right tabular-nums font-semibold" style={{ color: riskColor(r.value) }}>{r.value}</span>
-                <span className="w-12 text-[11px]" style={{ color: C.muted }}>{r.trend === 'sobe' ? '▲ sobe' : r.trend === 'cai' ? '▼ cai' : '■'}</span>
+                <span className="w-12 text-[11px] hidden sm:inline" style={{ color: C.muted }}>{r.trend === 'sobe' ? '▲ sobe' : r.trend === 'cai' ? '▼ cai' : '■'}</span>
               </li>
             ))}
           </ul>

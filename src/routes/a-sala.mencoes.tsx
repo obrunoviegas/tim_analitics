@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { CITIES, THEMES, themeName, type Sentiment } from '@/sala/data';
 import { actions, fmtAgo, severityFor, useSala } from '@/sala/store';
 import { Btn, C, Panel, SENT, SentPill, SevPill } from '@/sala/ui';
 
 export const Route = createFileRoute('/a-sala/mencoes')({ component: Inbox });
 
-const sel = 'rounded-md px-2 py-1.5 text-xs border outline-none';
+const sel = 'rounded-md px-2 py-2 sm:py-1.5 text-base sm:text-xs border outline-none';
 const selStyle = { background: C.bg, borderColor: C.border, color: C.text };
 
 function Inbox() {
@@ -30,8 +30,8 @@ function Inbox() {
     <Panel
       title={`Caixa de entrada · ${list.length} itens`}
       right={
-        <div className="flex gap-2 items-center">
-          <input placeholder="Buscar" value={q} onChange={(e) => setQ(e.target.value)} className={sel} style={selStyle} />
+        <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-wrap sm:items-center lg:w-auto">
+          <input placeholder="Buscar" value={q} onChange={(e) => setQ(e.target.value)} className={sel + ' col-span-2'} style={selStyle} />
           <select className={sel} style={selStyle} value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="nova">Novas (ordem de risco)</option><option value="triada">Triadas</option><option value="caso">Em caso</option><option value="positiva">Pauta positiva</option><option value="descartada">Descartadas</option><option value="">Todas</option>
           </select>
@@ -42,61 +42,61 @@ function Inbox() {
         </div>
       }
     >
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-[11px] uppercase" style={{ color: C.muted }}>
-            <th className="py-2 w-16">Há</th><th>Fonte</th><th>Menção</th><th>Tema (IA)</th><th>Sentimento (IA)</th><th>Local</th><th className="text-right">Relev.</th><th>Alerta</th><th className="text-right">Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((m) => {
-            const sev = severityFor(m);
-            const open = openId === m.id;
-            return (
-              <Fragment key={m.id}>
-                <tr key={m.id} className="border-t align-top hover:bg-black/[0.02] cursor-pointer" style={{ borderColor: C.border }} onClick={() => setOpenId(open ? null : m.id)}>
-                  <td className="py-2.5 tabular-nums text-xs" style={{ color: C.muted }}>{fmtAgo(m.at, s.now)}</td>
-                  <td className="text-xs pr-3"><div>{m.source.name}</div><div style={{ color: C.muted }}>{m.source.type === 'rede' ? m.author : 'imprensa'}</div></td>
-                  <td className="pr-3 max-w-md"><div className="font-medium">{m.title}</div>{m.source.type === 'imprensa' && <div className="text-xs truncate" style={{ color: C.muted }}>{m.text}</div>}</td>
-                  <td className="text-xs pr-2">{themeName(m.theme)}{m.corrected && <span style={{ color: C.accent }}> ✎</span>}</td>
-                  <td className="pr-2"><SentPill s={m.sentiment} /><div className="text-[10px] mt-0.5" style={{ color: C.muted }}>{Math.round(m.confidence * 100)}% conf.</div></td>
-                  <td className="text-xs">{m.city}</td>
-                  <td className="text-right tabular-nums">{m.relevance}</td>
-                  <td className="pl-2">{sev && <SevPill s={sev} />}</td>
-                  <td className="text-right whitespace-nowrap space-x-1" onClick={(e) => e.stopPropagation()}>
-                    {m.status === 'caso' ? (
-                      <Btn onClick={() => nav({ to: '/a-sala/casos', search: { id: m.caseId } })}>Ver caso</Btn>
-                    ) : (
-                      <>
-                        <Btn kind="primary" onClick={() => { const id = actions.openCase(m.id); nav({ to: '/a-sala/casos', search: { id } }); }}>Abrir caso</Btn>
-                        <Btn kind="ok" onClick={() => actions.setMentionStatus(m.id, 'positiva')}>Pauta +</Btn>
-                        <Btn onClick={() => actions.setMentionStatus(m.id, m.status === 'nova' ? 'triada' : 'descartada')}>{m.status === 'nova' ? 'Triar' : 'Descartar'}</Btn>
-                      </>
-                    )}
-                  </td>
-                </tr>
-                {open && (
-                  <tr key={m.id + 'd'} style={{ background: C.panel2 }}>
-                    <td />
-                    <td colSpan={8} className="py-3 text-xs space-y-2">
-                      <div><span style={{ color: C.muted }}>Resumo da IA:</span> {m.text}</div>
-                      <div><span style={{ color: C.muted }}>Link (fictício):</span> {m.url} · <span style={{ color: C.muted }}>Alcance estimado:</span> {m.reach.toLocaleString('pt-BR')} · <span style={{ color: C.muted }}>Captura da página guardada como evidência</span></div>
-                      <div className="flex items-center gap-2">
-                        <span style={{ color: C.muted }}>Corrigir classificação:</span>
-                        <select className={sel} style={selStyle} value={m.theme} onChange={(e) => actions.correct(m.id, { theme: e.target.value })}>{THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-                        {(['pos', 'neu', 'neg'] as Sentiment[]).map((x) => (
-                          <Btn key={x} kind={m.sentiment === x ? 'primary' : 'ghost'} onClick={() => actions.correct(m.id, { sentiment: x })}>{SENT[x].label}</Btn>
-                        ))}
-                        <span style={{ color: C.muted }}>A correção fica registrada e entra no conjunto de treino.</span>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-              </Fragment>
-            );
-          })}
-        </tbody>
-      </table>
+      <ul className="-mx-1">
+        {list.map((m) => {
+          const sev = severityFor(m);
+          const open = openId === m.id;
+          return (
+            <li key={m.id} className="border-t px-1 py-3" style={{ borderColor: C.border }}>
+              <div className="flex flex-col md:flex-row md:items-start gap-3">
+                <button className="flex-1 min-w-0 text-left" onClick={() => setOpenId(open ? null : m.id)} aria-expanded={open}>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" style={{ color: C.muted }}>
+                    <span className="tabular-nums">há {fmtAgo(m.at, s.now)}</span>·
+                    <span className="font-semibold" style={{ color: C.text2 }}>{m.source.name}</span>
+                    {m.source.type === 'rede' && <span>{m.author}</span>}·
+                    <span>{m.city}</span>·
+                    <span>{themeName(m.theme)}{m.corrected && <span style={{ color: C.accent }}> ✎</span>}</span>
+                    <span className="hidden sm:inline">· relevância {m.relevance}</span>
+                  </div>
+                  <div className="font-semibold mt-1 leading-snug">{m.title}</div>
+                  {m.source.type === 'imprensa' && <div className="text-sm mt-0.5 line-clamp-2" style={{ color: C.muted }}>{m.text}</div>}
+                  <div className="flex flex-wrap items-center gap-2 mt-2">
+                    <SentPill s={m.sentiment} />
+                    <span className="text-[11px]" style={{ color: C.muted }}>{Math.round(m.confidence * 100)}% de confiança da IA</span>
+                    {sev && <SevPill s={sev} />}
+                  </div>
+                </button>
+                <div className="flex flex-wrap gap-1.5 md:justify-end md:w-[260px] shrink-0">
+                  {m.status === 'caso' ? (
+                    <Btn onClick={() => nav({ to: '/a-sala/casos', search: { id: m.caseId } })}>Ver caso</Btn>
+                  ) : (
+                    <>
+                      <Btn kind="primary" onClick={() => { const id = actions.openCase(m.id); nav({ to: '/a-sala/casos', search: { id } }); }}>Abrir caso</Btn>
+                      <Btn kind="ok" onClick={() => actions.setMentionStatus(m.id, 'positiva')}>Pauta +</Btn>
+                      <Btn onClick={() => actions.setMentionStatus(m.id, m.status === 'nova' ? 'triada' : 'descartada')}>{m.status === 'nova' ? 'Triar' : 'Descartar'}</Btn>
+                    </>
+                  )}
+                </div>
+              </div>
+              {open && (
+                <div className="mt-3 rounded-xl p-3 text-xs space-y-2" style={{ background: C.panel2 }}>
+                  <div><span style={{ color: C.muted }}>Resumo da IA:</span> {m.text}</div>
+                  <div className="break-all"><span style={{ color: C.muted }}>Link (fictício):</span> {m.url}</div>
+                  <div><span style={{ color: C.muted }}>Alcance estimado:</span> {m.reach.toLocaleString('pt-BR')} · <span style={{ color: C.muted }}>Captura da página guardada como evidência</span></div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span style={{ color: C.muted }}>Corrigir classificação:</span>
+                    <select className={sel} style={selStyle} value={m.theme} onChange={(e) => actions.correct(m.id, { theme: e.target.value })}>{THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+                    {(['pos', 'neu', 'neg'] as Sentiment[]).map((x) => (
+                      <Btn key={x} kind={m.sentiment === x ? 'primary' : 'ghost'} onClick={() => actions.correct(m.id, { sentiment: x })}>{SENT[x].label}</Btn>
+                    ))}
+                  </div>
+                  <div style={{ color: C.muted }}>A correção fica registrada e entra no conjunto de treino.</div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
       {!list.length && <p className="text-sm py-6 text-center" style={{ color: C.muted }}>Nada por aqui com esses filtros.</p>}
     </Panel>
   );

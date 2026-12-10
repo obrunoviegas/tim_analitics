@@ -19,13 +19,13 @@ function RadarPage() {
       <p className="text-sm" style={{ color: C.muted }}>
         O índice vai de 0 a 100 e aponta o que pode virar crise. Não é previsão: é um sinal explicável para a equipe agir antes. Limite de alerta definido pela coordenação: <b style={{ color: C.text }}>{LIMIT}</b>.
       </p>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <Panel title="Por tema">
           <ul className="space-y-1">
             {themes.map((r) => (
               <li key={r.key}>
                 <button onClick={() => setSel(r.key)} className="w-full flex items-center gap-3 text-sm rounded-md px-2 py-1.5 hover:bg-black/[0.03]" style={sel?.key === r.key ? { background: C.soft } : {}}>
-                  <span className="w-36 text-left truncate">{r.label}</span>
+                  <span className="w-28 sm:w-36 text-left truncate">{r.label}</span>
                   <div className="flex-1"><Bar value={r.value / 100} color={riskColor(r.value)} /></div>
                   <span className="w-8 text-right font-semibold tabular-nums" style={{ color: riskColor(r.value) }}>{r.value}</span>
                   <span className="w-4 text-[11px]" style={{ color: C.muted }}>{r.trend === 'sobe' ? '▲' : r.trend === 'cai' ? '▼' : '■'}</span>
@@ -68,7 +68,7 @@ function RadarPage() {
         </Panel>
       </div>
       <Panel title="Calendário de eventos sensíveis (fictício)">
-        <ul className="grid grid-cols-4 gap-3 text-sm">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-sm">
           {[
             ['12/12', 'Votação do orçamento na Assembleia', 'Economia e emprego'],
             ['15/12', 'Início das chuvas fortes previsto', 'Obras e estradas'],

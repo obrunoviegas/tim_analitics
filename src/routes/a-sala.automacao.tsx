@@ -55,8 +55,8 @@ function Automacao() {
           Pausa geral ativa: nenhuma peça será postada e as respostas automáticas estão suspensas até você retomar.
         </div>
       )}
-      <div className="grid grid-cols-[1fr_1fr_1fr] gap-4">
-        <Panel title="Níveis de automação por tipo de peça" className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <Panel title="Níveis de automação por tipo de peça" className="lg:col-span-2">
           <table className="w-full text-sm">
             <tbody>
               {Object.entries(s.levels).map(([k, v]) => (
@@ -73,7 +73,7 @@ function Automacao() {
               ))}
             </tbody>
           </table>
-          <div className="grid grid-cols-4 gap-2 mt-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
             {LEVELS.map((l) => <div key={l.id} className="text-[11px]" style={{ color: C.muted }}><b style={{ color: C.text }}>{l.label}</b><br />{l.desc}</div>)}
           </div>
         </Panel>
@@ -91,7 +91,7 @@ function Automacao() {
         </Panel>
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {COLS.map((col) => {
           const ps = s.pieces.filter((p) => p.status === col.status).sort((a, b) => (col.status === 'Postado' ? (b.postedAt ?? 0) - (a.postedAt ?? 0) : (a.scheduledAt ?? 0) - (b.scheduledAt ?? 0)));
           return (
@@ -130,7 +130,7 @@ function Automacao() {
         })}
       </div>
 
-      <div className="grid grid-cols-[1fr_380px] gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4">
         <Panel title="Comentários nas contas oficiais · respostas automáticas (A3)">
           <ul className="space-y-2.5 max-h-80 overflow-auto">
             {s.replies.map((r) => (

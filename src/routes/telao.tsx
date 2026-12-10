@@ -17,7 +17,7 @@ export const Route = createFileRoute('/telao')({
 
 function Frame({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border flex flex-col min-h-0 overflow-hidden" style={{ background: C.panel, borderColor: C.border }}>
+    <section className="rounded-2xl border flex flex-col min-h-[340px] lg:min-h-0 max-h-[80vh] lg:max-h-none overflow-hidden" style={{ background: C.panel, borderColor: C.border }}>
       <header className="flex items-center gap-3 px-5 py-3 border-b" style={{ borderColor: C.border }}>
         <span className="text-xs font-bold rounded px-1.5" style={{ background: C.accent2, color: C.text }}>T{n}</span>
         <h2 className="text-xl font-black" style={{ color: C.accent }}>{title}</h2>
@@ -64,7 +64,7 @@ function Telao() {
                 <span className="font-semibold" style={{ color: C.text }}>{m.source.name}</span> · {m.city} · há {fmtAgo(m.at, now)} · {themeName(m.theme)}
                 <span className="ml-auto"><SentPill s={m.sentiment} /></span>
               </div>
-              <div className="text-xl font-medium mt-1 leading-snug">{hide ? '••••••••••••••••••' : m.title}</div>
+              <div className="text-base sm:text-lg xl:text-xl font-medium mt-1 leading-snug">{hide ? '••••••••••••••••••' : m.title}</div>
             </li>
           ))}
         </ul>
@@ -72,7 +72,7 @@ function Telao() {
     ),
     2: (
       <Frame n={2} title="Painel em tempo real">
-        <div className="grid grid-cols-3 gap-4 mb-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4">
           {[
             ['Última hora', lastHour.length, C.text],
             ['Negativas', lastHour.filter((m) => m.sentiment === 'neg').length, C.neg],
@@ -80,7 +80,7 @@ function Telao() {
           ].map(([l, v, c]) => (
             <div key={l as string} className="rounded-xl p-3" style={{ background: C.panel2 }}>
               <div className="text-xs uppercase" style={{ color: C.muted }}>{l}</div>
-              <div className="text-4xl font-bold tabular-nums" style={{ color: c as string }}>{v}</div>
+              <div className="text-3xl sm:text-4xl font-bold tabular-nums" style={{ color: c as string }}>{v}</div>
             </div>
           ))}
         </div>
@@ -94,7 +94,7 @@ function Telao() {
             </AreaChart>
           </ResponsiveContainer>
         </div>
-        <div className="grid grid-cols-2 gap-5 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
           <div>
             <div className="text-xs uppercase mb-2" style={{ color: C.muted }}>Temas sensíveis</div>
             {risks.map((r) => (
@@ -133,7 +133,7 @@ function Telao() {
                 <span style={{ color: C.text }}>{hide ? '@••••••' : m.author}</span> · {m.source.name} · {m.city} · há {fmtAgo(m.at, now)}
                 <span className="ml-auto"><SentPill s={m.sentiment} /></span>
               </div>
-              <div className="text-lg mt-1">{hide ? '••••••••••••' : m.text}</div>
+              <div className="text-base xl:text-lg mt-1">{hide ? '••••••••••••' : m.text}</div>
               <div className="text-xs mt-1" style={{ color: C.muted }}>{m.reach.toLocaleString('pt-BR')} visualizações</div>
             </li>
           ))}
@@ -143,8 +143,8 @@ function Telao() {
   };
 
   return (
-    <div className="h-screen w-screen p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Lato, system-ui, sans-serif', cursor: tela ? 'none' : 'auto' }}>
-      <div className="flex items-center text-sm" style={{ color: C.muted }}>
+    <div className="min-h-screen lg:h-screen w-full p-3 lg:p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Lato, system-ui, sans-serif', cursor: tela ? 'none' : 'auto' }}>
+      <div className="flex flex-wrap items-center gap-y-1 text-sm" style={{ color: C.muted }}>
         <span className="font-bold tracking-[0.2em] uppercase" style={{ color: C.accent }}>{PRODUCT_NAME}</span>
         <span className="ml-3">Simulação · dados fictícios</span>
         {hide && <span className="ml-3 font-semibold" style={{ color: C.accent }}>Modo discreto</span>}
@@ -154,7 +154,7 @@ function Telao() {
       {tela && screens[tela] ? (
         <div className="flex-1 min-h-0 grid">{screens[tela]}</div>
       ) : (
-        <div className="flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3">
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-rows-2 gap-3">
           {screens[1]}{screens[2]}{screens[3]}{screens[4]}
         </div>
       )}

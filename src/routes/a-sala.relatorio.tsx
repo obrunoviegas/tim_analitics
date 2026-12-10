@@ -30,11 +30,11 @@ function Relatorio() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center">
+      <div className="flex flex-wrap gap-2 items-center">
         <h2 className="text-lg font-semibold flex-1">Relatório do período (simulação)</h2>
         {!import.meta.env.VITE_STATIC && <Btn onClick={download}>Exportar menções (CSV)</Btn>}
       </div>
-      <div className="grid grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         <Stat label="Menções" value={week.length} />
         <Stat label="Negativas" value={pct(week.filter((m) => m.sentiment === 'neg').length)} color={C.neg} />
         <Stat label="Positivas" value={pct(week.filter((m) => m.sentiment === 'pos').length)} color={C.pos} />
@@ -42,7 +42,7 @@ function Relatorio() {
         <Stat label="Tempo médio até a resposta" value={`${avgH.toFixed(1)} h`} sub="meta: até 24 h" color={avgH <= 24 ? C.pos : C.neg} />
         <Stat label="Posts automáticos" value={posted.length} sub={`${reach.toLocaleString('pt-BR')} de alcance`} />
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Panel title="Sentimento por tema">
           <table className="w-full text-sm">
             <thead><tr className="text-[11px] uppercase text-left" style={{ color: C.muted }}><th className="py-1">Tema</th><th className="text-right">Menções</th><th className="text-right">Neg.</th><th className="text-right">Pos.</th></tr></thead>
