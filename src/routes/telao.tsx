@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo } from 'react';
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { PRODUCT_NAME, themeName } from '@/sala/data';
@@ -143,11 +143,12 @@ function Telao() {
   };
 
   return (
-    <div className="h-screen w-screen p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Inter, system-ui, sans-serif', cursor: 'none' }}>
+    <div className="h-screen w-screen p-4 flex flex-col gap-3" style={{ background: C.bg, color: C.text, fontFamily: 'Inter, system-ui, sans-serif', cursor: tela ? 'none' : 'auto' }}>
       <div className="flex items-center text-sm" style={{ color: C.muted }}>
         <span className="font-bold tracking-[0.2em] uppercase" style={{ color: C.accent }}>{PRODUCT_NAME}</span>
         <span className="ml-3">Simulação · dados fictícios</span>
         {hide && <span className="ml-3 font-semibold" style={{ color: C.accent }}>Modo discreto</span>}
+        <Link to="/a-sala" className="ml-4 text-xs underline" style={{ color: C.muted }}>Voltar ao sistema</Link>
         <span className="ml-auto tabular-nums text-lg" style={{ color: C.text }}>{new Date(now).toLocaleTimeString('pt-BR')}</span>
       </div>
       {tela && screens[tela] ? (

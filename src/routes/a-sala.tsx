@@ -54,9 +54,15 @@ function Shell() {
               {n.label === 'Casos e respostas' && abertos > 0 && <span className="text-[10px] rounded-full px-1.5 py-0.5" style={{ background: '#1e2b47' }}>{abertos}</span>}
             </Link>
           ))}
-          <a href="/telao" onClick={(e) => { e.preventDefault(); window.open('/telao', 'sala-telao'); }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/5 mt-3 border" style={{ borderColor: C.border }}>
-            <Tv size={16} /> Modo sala (4 telas)
-          </a>
+          {import.meta.env.VITE_STATIC ? (
+            <Link to="/telao" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/5 mt-3 border" style={{ borderColor: C.border, color: C.text }}>
+              <Tv size={16} /> Modo sala (4 telas)
+            </Link>
+          ) : (
+            <a href="/telao" onClick={(e) => { e.preventDefault(); window.open('/telao', 'sala-telao'); }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/5 mt-3 border" style={{ borderColor: C.border }}>
+              <Tv size={16} /> Modo sala (4 telas)
+            </a>
+          )}
         </nav>
         <div className="p-4 border-t text-[11px] space-y-2" style={{ borderColor: C.border, color: C.muted }}>
           <label className="block">

@@ -32,7 +32,7 @@ function Relatorio() {
     <div className="space-y-4">
       <div className="flex items-center">
         <h2 className="text-lg font-semibold flex-1">Relatório do período (simulação)</h2>
-        <Btn onClick={download}>Exportar menções (CSV)</Btn>
+        {!import.meta.env.VITE_STATIC && <Btn onClick={download}>Exportar menções (CSV)</Btn>}
       </div>
       <div className="grid grid-cols-6 gap-4">
         <Stat label="Menções" value={week.length} />
